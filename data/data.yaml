@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../val/images
+test: ../test/images
+
+nc: 7
+names: ['fuse cutout', 'suspension insulator', 'pin insulator', 'transformer', 'lightning arrester', 'insulator', 'post insulator']
+
+roboflow:
+  workspace: electricity
+  project: geomaticxmap
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/electricity/geomaticxmap/dataset/1

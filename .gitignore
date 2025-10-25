@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# YOLO
+runs/
+*.pt
+!yolo11n.pt
+!yolo11n-cls.pt
+!yolo11s.pt
+
+# Data
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.tiff
+*.webp
+
+# Keep data structure but ignore images
+data/train/images/*
+data/val/images/*
+data/test/images/*
+!data/train/images/.gitkeep
+!data/val/images/.gitkeep
+!data/test/images/.gitkeep
+
+# Logs and temp files
+*.log
+*.tmp
+*.temp
+
+# Dashboard history
+scripts/dashboard_history/detection_history.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Model outputs
+scripts/runs/
