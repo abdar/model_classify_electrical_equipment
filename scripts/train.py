@@ -5,7 +5,7 @@ model = YOLO("yolo11s.pt")
 
 # Train the model on the COCO8 dataset for 100 epochs
 train_results = model.train(
-    data="D:/Lenovo/Documents/electrical_pole_cassify/data/data.yaml",  # Path to dataset configuration file
+    data="data/data.yaml",  # Path to dataset configuration file
     epochs=100,  # Number of training epochs
     imgsz=640,  # Image size for training
     device="0",  # Device to run on (e.g., 'cpu', 0, [0,1,2,3])

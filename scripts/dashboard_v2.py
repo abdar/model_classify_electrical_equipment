@@ -27,12 +27,35 @@ from reportlab.lib.units import inch
 from reportlab.lib import colors as rl_colors
 
 # ========== โหลดโมเดล ==========
-MODEL_PATH = "runs/detect/train2/weights/best.pt"
-print(f"กำลังโหลดโมเดล YOLO v11...")
-model = YOLO(MODEL_PATH)
-print(f"[OK] โหลดโมเดลสำเร็จ!")
-print(f"[OK] จำนวนคลาส: {len(model.names)}")
-print(f"[OK] รายชื่อคลาส: {list(model.names.values())}")
+# ลำดับความสำคัญในการโหลดโมเดล
+MODEL_PATHS = [
+    "runs/detect/train2/weights/best.pt",  # โมเดลที่ train เอง (ถ้ามี)
+    "runs/detect/train3/weights/best.pt",   # โมเดลรุ่นอื่น
+    "yolo11s.pt",                          # Pre-trained model (Small)
+    "yolo11n.pt",                          # Pre-trained model (Nano)
+]
+
+model = None
+MODEL_PATH = None
+for path in MODEL_PATHS:
+    if os.path.exists(path):
+        MODEL_PATH = path
+        print(f"🎯 กำลังโหลดโมเดล YOLO v11 จาก: {path}")
+        try:
+            model = YOLO(MODEL_PATH)
+            print(f"[OK] โหลดโมเดลสำเร็จ!")
+            print(f"[OK] จำนวนคลาส: {len(model.names)}")
+            print(f"[OK] รายชื่อคลาส: {list(model.names.values())}")
+            break
+        except Exception as e:
+            print(f"[ERROR] ไม่สามารถโหลดโมเดล {path}: {e}")
+            continue
+
+if model is None:
+    print("⚠️ ไม่พบโมเดล YOLO!")
+    print("📝 กรุณา train โมเดลด้วย: python scripts/train.py")
+    print("📝 หรือวางไฟล์โมเดล .pt ในโฟลเดอร์ scripts/")
+    raise FileNotFoundError("ไม่พบไฟล์โมเดล YOLO ที่ต้องการ")
 
 # ========== สร้างโฟลเดอร์สำหรับบันทึก ==========
 HISTORY_DIR = Path("dashboard_history")
@@ -288,8 +311,8 @@ CHART_COLORS = px.colors.qualitative.Set3
 
 # ภาพตัวอย่าง
 SAMPLE_IMAGES = [
-    {"name": "ตัวอย่าง 1", "path": "../227977-thumbnail.jpg"},
-    {"name": "ตัวอย่าง 2", "path": "../1372024618-444-o.jpg"},
+    {"name": "ตัวอย่าง 1", "path": "sample_images/sample_pole_1.jpg"},
+    {"name": "ตัวอย่าง 2", "path": "sample_images/sample_pole_2.jpg"},
 ]
 
 # ========== Layout ==========

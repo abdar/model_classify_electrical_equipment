@@ -35,6 +35,8 @@ env/
 
 # YOLO
 runs/
+!runs/detect/train2/weights/best.pt
+!runs/detect/train3/weights/best.pt
 *.pt
 !yolo11n.pt
 !yolo11n-cls.pt
@@ -48,6 +50,10 @@ runs/
 *.bmp
 *.tiff
 *.webp
+
+# รูปตัวอย่างสำหรับทดสอบ Dashboard (ไม่ ignore)
+!scripts/sample_images/*.jpg
+!scripts/sample_images/*.png
 
 # Keep data structure but ignore images
 data/train/images/*

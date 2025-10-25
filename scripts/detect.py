@@ -1,7 +1,7 @@
 from ultralytics import YOLO
 
 # Load a pretrained YOLO11n model
-model = YOLO("D:/Lenovo/Documents/electrical_pole_cassify/scripts/runs/detect/train2/weights/best.pt")
+model = YOLO("runs/detect/train2/weights/best.pt")
 
 # # Train the model on the COCO8 dataset for 100 epochs
 # train_results = model.train(
@@ -15,7 +15,7 @@ model = YOLO("D:/Lenovo/Documents/electrical_pole_cassify/scripts/runs/detect/tr
 # metrics = model.val()
 
 # Perform object detection on an image
-results = model("D:/Lenovo/Documents/electrical_pole_cassify/1372024618-444-o.jpg")  # Predict on an image
+results = model("electrical_pole_cassify/scripts/sample_images/sample_pole_1.jpg")  # Predict on an image
 results[0].show()  # Display results
 
 # # Export the model to ONNX format for deployment

@@ -85,12 +85,35 @@ python scripts/dashboard_ultimate.py
 
 จากนั้นเปิดเว็บเบราว์เซอร์ที่ `http://127.0.0.1:8050`
 
+## Dataset
+
+โปรเจกต์นี้ใช้ dataset จาก Roboflow:
+- **ชื่อ**: geomaticxmap
+- **แหล่งที่มา**: [Roboflow Universe](https://universe.roboflow.com/electricity/geomaticxmap)
+- **License**: CC BY 4.0
+- **วันที่**: 2024-07-20
+
+### การดาวน์โหลด Dataset
+
+เนื่องจากรูปภาพไม่ได้ถูกเก็บใน repository (ขนาดใหญ่เกินไป) คุณต้องดาวน์โหลด dataset จาก Roboflow:
+
+1. ไปที่ https://universe.roboflow.com/electricity/geomaticxmap
+2. ดาวน์โหลด dataset ในรูปแบบ YOLO
+3. แตกไฟล์และวางรูปภาพใน:
+   - `data/train/images/`
+   - `data/val/images/`
+   - `data/test/images/`
+
+**หมายเหตุ**: Label files (*.txt) มีอยู่ใน repository แล้ว คุณต้องดาวน์โหลดเฉพาะรูปภาพ
+
 ## โมเดล YOLO
 
-โปรเจกต์นี้ใช้โมเดล YOLO11 ในเวอร์ชันต่างๆ:
-- `yolo11n.pt` - Nano (เร็วที่สุด, ขนาดเล็กที่สุด)
-- `yolo11s.pt` - Small (สมดุลระหว่างความเร็วและความแม่นยำ)
-- `yolo11n-cls.pt` - Nano Classification
+โปรเจกต์นี้มีโมเดล YOLO11 pre-trained พร้อมใช้งาน:
+- `yolo11n.pt` (5.6 MB) - Nano (เร็วที่สุด, ขนาดเล็กที่สุด)
+- `yolo11s.pt` (19.3 MB) - Small (สมดุลระหว่างความเร็วและความแม่นยำ)
+- `yolo11n-cls.pt` (5.8 MB) - Nano Classification
+
+โมเดลเหล่านี้ถูกเก็บผ่าน Git LFS และพร้อมใช้งานทันทีหลัง clone
 
 ## การแบ่งข้อมูล
 
