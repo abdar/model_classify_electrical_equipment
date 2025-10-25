@@ -1,0 +1,1 @@
+# model_classify_electrical_equipment
